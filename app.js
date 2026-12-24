@@ -1,89 +1,191 @@
-```javascript
-// ==========================================
+// ==============================
+// SMART UNIVERSITY SYSTEM
+// COMPLETE COMBINED JAVASCRIPT
+// ==============================
+
+
+// ==============================
 // 1. UNIVERSITY DATA
-// ==========================================
+// ==============================
 
 window.UNIVERSITY_DATA = {
   meta: {
     semester: '5',
     batch: 'CSE-A',
-    workingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    workingDays: [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday'
+    ],
     startTime: '09:00',
     endTime: '16:00'
   },
 
   teachers: [
-    { id: 'T01', name: 'Dr. A. Sharma', subject: 'DAA', days: [0,1,2,3,4] },
-    { id: 'T02', name: 'Prof. N. Verma', subject: 'OS', days: [0,1,2,3] },
-    { id: 'T03', name: 'Dr. R. Mehta', subject: 'DBMS', days: [0,1,2,4] },
-    { id: 'T04', name: 'Prof. P. Singh', subject: 'AIML', days: [1,2,3,4] },
-    { id: 'T05', name: 'Dr. K. Joshi', subject: 'CN', days: [0,2,3,4] }
+    {
+      id: 'T01',
+      name: 'Dr. A. Sharma',
+      subject: 'DAA',
+      days: [0, 1, 2, 3, 4]
+    },
+    {
+      id: 'T02',
+      name: 'Prof. N. Verma',
+      subject: 'OS',
+      days: [0, 1, 2, 3]
+    },
+    {
+      id: 'T03',
+      name: 'Dr. R. Mehta',
+      subject: 'DBMS',
+      days: [0, 1, 2, 4]
+    },
+    {
+      id: 'T04',
+      name: 'Prof. P. Singh',
+      subject: 'AIML',
+      days: [1, 2, 3, 4]
+    },
+    {
+      id: 'T05',
+      name: 'Dr. K. Joshi',
+      subject: 'CN',
+      days: [0, 2, 3, 4]
+    }
   ],
 
   subjects: [
-    { code:'DAA', name:'Design & Analysis of Algorithms', teacher:'T01', weekly:4, batch:'CSE-A', students:62, priority:5 },
-    { code:'OS', name:'Operating Systems', teacher:'T02', weekly:3, batch:'CSE-A', students:62, priority:4 },
-    { code:'DBMS', name:'Database Management Systems', teacher:'T03', weekly:3, batch:'CSE-A', students:62, priority:4 },
-    { code:'AIML', name:'Applied Machine Learning', teacher:'T04', weekly:3, batch:'CSE-A', students:62, priority:5 },
-    { code:'CN', name:'Computer Networks', teacher:'T05', weekly:2, batch:'CSE-A', students:62, priority:3 }
+    {
+      code: 'DAA',
+      name: 'Design & Analysis of Algorithms',
+      teacher: 'T01',
+      weekly: 4,
+      batch: 'CSE-A',
+      students: 62,
+      priority: 5
+    },
+    {
+      code: 'OS',
+      name: 'Operating Systems',
+      teacher: 'T02',
+      weekly: 3,
+      batch: 'CSE-A',
+      students: 62,
+      priority: 4
+    },
+    {
+      code: 'DBMS',
+      name: 'Database Management Systems',
+      teacher: 'T03',
+      weekly: 3,
+      batch: 'CSE-A',
+      students: 62,
+      priority: 4
+    },
+    {
+      code: 'AIML',
+      name: 'Applied Machine Learning',
+      teacher: 'T04',
+      weekly: 3,
+      batch: 'CSE-A',
+      students: 62,
+      priority: 5
+    },
+    {
+      code: 'CN',
+      name: 'Computer Networks',
+      teacher: 'T05',
+      weekly: 2,
+      batch: 'CSE-A',
+      students: 62,
+      priority: 3
+    }
   ],
 
   rooms: [
-    { id:'R01', name:'C-301', capacity:70, type:'Lecture' },
-    { id:'R02', name:'C-302', capacity:65, type:'Lecture' },
-    { id:'R03', name:'Lab-1', capacity:70, type:'Lab' },
-    { id:'R04', name:'Seminar Hall', capacity:120, type:'Lecture' }
+    {
+      id: 'R01',
+      name: 'C-301',
+      capacity: 70,
+      type: 'Lecture'
+    },
+    {
+      id: 'R02',
+      name: 'C-302',
+      capacity: 65,
+      type: 'Lecture'
+    },
+    {
+      id: 'R03',
+      name: 'Lab-1',
+      capacity: 70,
+      type: 'Lab'
+    },
+    {
+      id: 'R04',
+      name: 'Seminar Hall',
+      capacity: 120,
+      type: 'Lecture'
+    }
   ],
 
   students: [
-    { id:'ST001', name:'Aarav Sharma', batch:'CSE-A' },
-    { id:'ST002', name:'Diya Verma', batch:'CSE-A' },
-    { id:'ST003', name:'Kabir Singh', batch:'CSE-A' },
-    { id:'ST004', name:'Meera Gupta', batch:'CSE-A' },
-    { id:'ST005', name:'Rohan Joshi', batch:'CSE-A' }
+    { id: 'ST001', name: 'Aarav Sharma', batch: 'CSE-A' },
+    { id: 'ST002', name: 'Diya Verma', batch: 'CSE-A' },
+    { id: 'ST003', name: 'Kabir Singh', batch: 'CSE-A' },
+    { id: 'ST004', name: 'Meera Gupta', batch: 'CSE-A' },
+    { id: 'ST005', name: 'Rohan Joshi', batch: 'CSE-A' }
   ],
 
   attendance: [
-    { subject:'DAA', attended:21, held:24 },
-    { subject:'OS', attended:16, held:22 },
-    { subject:'DBMS', attended:20, held:23 },
-    { subject:'AIML', attended:18, held:21 },
-    { subject:'CN', attended:17, held:20 }
+    { subject: 'DAA', attended: 21, held: 24 },
+    { subject: 'OS', attended: 16, held: 22 },
+    { subject: 'DBMS', attended: 20, held: 23 },
+    { subject: 'AIML', attended: 18, held: 21 },
+    { subject: 'CN', attended: 17, held: 20 }
   ]
 };
 
 
-// ==========================================
+// ==============================
 // 2. ATTENDANCE
-// ==========================================
+// ==============================
 
 window.Attendance = {
-  percent: x => x.held
-    ? Math.round(x.attended / x.held * 1000) / 10
-    : 0,
+  percent: function (x) {
+    return x.held
+      ? Math.round((x.attended / x.held) * 1000) / 10
+      : 0;
+  },
 
-  average() {
-    let a = UNIVERSITY_DATA.attendance;
+  average: function () {
+    var a = UNIVERSITY_DATA.attendance;
+
     return Math.round(
-      a.reduce((s,x) => s + this.percent(x), 0) / a.length * 10
+      (
+        a.reduce(function (sum, x) {
+          return sum + Attendance.percent(x);
+        }, 0) / a.length
+      ) * 10
     ) / 10;
   }
 };
 
 
-// ==========================================
+// ==============================
 // 3. CONFLICT DETECTION
-// ==========================================
+// ==============================
 
 window.ConflictTools = {
-  scan(entries) {
-    let out = [];
+  scan: function (entries) {
+    var out = [];
 
-    for (let i = 0; i < entries.length; i++) {
-      for (let j = i + 1; j < entries.length; j++) {
-
-        let a = entries[i];
-        let b = entries[j];
+    for (var i = 0; i < entries.length; i++) {
+      for (var j = i + 1; j < entries.length; j++) {
+        var a = entries[i];
+        var b = entries[j];
 
         if (
           a.day === b.day &&
@@ -94,7 +196,7 @@ window.ConflictTools = {
             a.batch === b.batch
           )
         ) {
-          out.push([a,b]);
+          out.push([a, b]);
         }
       }
     }
@@ -104,51 +206,68 @@ window.ConflictTools = {
 };
 
 
-// ==========================================
-// 4. TIMETABLE SCHEDULER
-// ==========================================
+// ==============================
+// 4. SCHEDULER
+// ==============================
 
-window.Scheduler = (() => {
+window.Scheduler = (function () {
 
-  const D = UNIVERSITY_DATA;
-  const days = D.meta.workingDays;
-  const slots = ['09:00','10:00','11:00','13:00','14:00','15:00'];
+  var D = UNIVERSITY_DATA;
+
+  var days = D.meta.workingDays;
+
+  var slots = [
+    '09:00',
+    '10:00',
+    '11:00',
+    '13:00',
+    '14:00',
+    '15:00'
+  ];
 
   function teacher(id) {
-    return D.teachers.find(x => x.id === id);
+    return D.teachers.find(function (x) {
+      return x.id === id;
+    });
   }
 
   function difficulty(s) {
-    return s.priority * 1000 + s.students * 10 + s.weekly;
+    return (
+      s.priority * 1000 +
+      s.students * 10 +
+      s.weekly
+    );
   }
 
-  function conflict(a,s,d,sl,r,stats) {
+  function conflict(assignments, subject, day, slot, room, stats) {
 
-    if (r.capacity < s.students) {
+    if (room.capacity < subject.students) {
       stats.conflicts++;
       return 'Capacity';
     }
 
-    if (!teacher(s.teacher).days.includes(d)) {
+    if (!teacher(subject.teacher).days.includes(day)) {
       stats.conflicts++;
       return 'Teacher unavailable';
     }
 
-    for (const x of a) {
+    for (var i = 0; i < assignments.length; i++) {
 
-      if (x.day === d && x.slot === sl) {
+      var x = assignments[i];
 
-        if (x.room === r.id) {
+      if (x.day === day && x.slot === slot) {
+
+        if (x.room === room.id) {
           stats.conflicts++;
           return 'Room';
         }
 
-        if (x.teacher === s.teacher) {
+        if (x.teacher === subject.teacher) {
           stats.conflicts++;
           return 'Teacher';
         }
 
-        if (x.batch === s.batch) {
+        if (x.batch === subject.batch) {
           stats.conflicts++;
           return 'Batch';
         }
@@ -160,57 +279,86 @@ window.Scheduler = (() => {
 
   function generate() {
 
-    let stats = {
+    var stats = {
       attempts: 0,
       conflicts: 0,
       backtracks: 0
     };
 
-    let subjects = [...D.subjects]
-      .sort((a,b) => difficulty(b) - difficulty(a));
+    var subjects = D.subjects.slice();
 
-    let classes = [];
+    subjects.sort(function (a, b) {
+      return difficulty(b) - difficulty(a);
+    });
 
-    subjects.forEach(s => {
-      for (let i = 0; i < s.weekly; i++) {
-        classes.push(s);
+    var classes = [];
+
+    subjects.forEach(function (subject) {
+      for (var i = 0; i < subject.weekly; i++) {
+        classes.push(subject);
       }
     });
 
-    let a = [];
+    var assignments = [];
 
     function solve(k) {
 
-      if (k === classes.length) return true;
+      if (k === classes.length) {
+        return true;
+      }
 
-      let s = classes[k];
+      var subject = classes[k];
 
-      for (let d = 0; d < days.length; d++) {
-        for (let sl = 0; sl < slots.length; sl++) {
-          for (const r of [...D.rooms].sort((x,y) => x.capacity - y.capacity)) {
+      for (var d = 0; d < days.length; d++) {
+
+        for (var sl = 0; sl < slots.length; sl++) {
+
+          var rooms = D.rooms.slice();
+
+          rooms.sort(function (a, b) {
+            return a.capacity - b.capacity;
+          });
+
+          for (var r = 0; r < rooms.length; r++) {
+
+            var room = rooms[r];
 
             stats.attempts++;
 
-            if (conflict(a,s,d,sl,r,stats)) continue;
+            if (
+              conflict(
+                assignments,
+                subject,
+                d,
+                sl,
+                room,
+                stats
+              )
+            ) {
+              continue;
+            }
 
-            a.push({
-              subject: s.code,
-              subjectName: s.name,
-              teacher: s.teacher,
-              teacherName: teacher(s.teacher).name,
-              batch: s.batch,
+            assignments.push({
+              subject: subject.code,
+              subjectName: subject.name,
+              teacher: subject.teacher,
+              teacherName: teacher(subject.teacher).name,
+              batch: subject.batch,
               day: d,
               dayName: days[d],
               slot: sl,
               time: slots[sl],
-              room: r.id,
-              roomName: r.name,
-              capacity: r.capacity
+              room: room.id,
+              roomName: room.name,
+              capacity: room.capacity
             });
 
-            if (solve(k + 1)) return true;
+            if (solve(k + 1)) {
+              return true;
+            }
 
-            a.pop();
+            assignments.pop();
+
             stats.backtracks++;
           }
         }
@@ -219,77 +367,91 @@ window.Scheduler = (() => {
       return false;
     }
 
-    let ok = solve(0);
+    var ok = solve(0);
+
+    var usedRooms = new Set(
+      assignments.map(function (x) {
+        return x.room;
+      })
+    );
 
     return {
-      ok,
-      assignments: a,
+      ok: ok,
+
+      assignments: assignments,
+
       stats: {
-        ...stats,
+        attempts: stats.attempts,
+        conflicts: stats.conflicts,
+        backtracks: stats.backtracks,
         finalConflicts: ok ? 0 : stats.conflicts,
         roomUtilization: Math.round(
-          (new Set(a.map(x => x.room)).size / D.rooms.length) * 100
+          (usedRooms.size / D.rooms.length) * 100
         )
       }
     };
   }
 
-  return { generate, conflict };
+  return {
+    generate: generate,
+    conflict: conflict
+  };
 
 })();
 
 
-// ==========================================
+// ==============================
 // 5. ALGORITHM VISUALIZER
-// ==========================================
+// ==============================
 
-window.renderAlgorithmVisualizer = (el,stats) => {
+window.renderAlgorithmVisualizer = function (el, stats) {
 
- el.innerHTML = `
-    <div class="flow">
-      <b>Sort constrained classes</b>
-      <span>→</span>
-      <b>Greedy candidate</b>
-      <span>→</span>
-      <b>Conflict check</b>
-      <span>→</span>
-      <b>Backtrack if blocked</b>
-      <span>→</span>
-      <b>Valid timetable</b>
-    </div>
+  el.innerHTML =
+    '<div class="flow">' +
+      '<b>Sort constrained classes</b>' +
+      '<span>→</span>' +
+      '<b>Greedy candidate</b>' +
+      '<span>→</span>' +
+      '<b>Conflict check</b>' +
+      '<span>→</span>' +
+      '<b>Backtrack if blocked</b>' +
+      '<span>→</span>' +
+      '<b>Valid timetable</b>' +
+    '</div>' +
 
-    <div class="metrics">
-      <div>
-        <strong>${stats.attempts}</strong>
-        <small>Assignments tried</small>
-      </div>
+    '<div class="metrics">' +
 
-      <div>
-        <strong>${stats.conflicts}</strong>
-        <small>Rejected conflicts</small>
-      </div>
+      '<div>' +
+        '<strong>' + stats.attempts + '</strong>' +
+        '<small>Assignments tried</small>' +
+      '</div>' +
 
-      <div>
-        <strong>${stats.backtracks}</strong>
-        <small>Backtracks</small>
-      </div>
+      '<div>' +
+        '<strong>' + stats.conflicts + '</strong>' +
+        '<small>Rejected conflicts</small>' +
+      '</div>' +
 
-      <div>
-        <strong>${stats.finalConflicts}</strong>
-        <small>Final conflicts</small>
-      </div>
-    </div>
-  `;
+      '<div>' +
+        '<strong>' + stats.backtracks + '</strong>' +
+        '<small>Backtracks</small>' +
+      '</div>' +
+
+      '<div>' +
+        '<strong>' + stats.finalConflicts + '</strong>' +
+        '<small>Final conflicts</small>' +
+      '</div>' +
+
+    '</div>';
 };
 
 
-// ==========================================
-// 6. MAIN APPLICATION
-// ==========================================
+// ==============================
+// 6. MAIN APP
+// ==============================
 
-const D = UNIVERSITY_DATA;
+var D = UNIVERSITY_DATA;
 
-const pages = [
+var pages = [
   'Dashboard',
   'Generate Timetable',
   'View Timetable',
@@ -305,580 +467,750 @@ const pages = [
   'Settings'
 ];
 
-let result =
-  JSON.parse(localStorage.getItem('smart_tt') || 'null')
-  || Scheduler.generate();
+var result =
+  JSON.parse(localStorage.getItem('smart_tt') || 'null') ||
+  Scheduler.generate();
 
-localStorage.setItem('smart_tt', JSON.stringify(result));
+localStorage.setItem(
+  'smart_tt',
+  JSON.stringify(result)
+);
 
-let activities =
-  JSON.parse(localStorage.getItem('smart_activity') || 'null')
-  || [
+var activities =
+  JSON.parse(
+    localStorage.getItem('smart_activity') || 'null'
+  ) ||
+  [
     'Timetable generated with zero final conflicts',
     'Attendance data loaded',
     'Classroom capacities validated'
   ];
 
-const $ = s => document.querySelector(s);
+function $(selector) {
+  return document.querySelector(selector);
+}
 
-const nav = $('#nav');
-const content = $('#content');
+var nav = $('#nav');
+var content = $('#content');
 
-pages.forEach((p,i) => {
 
-  let b = document.createElement('button');
+// ==============================
+// NAVIGATION BUTTONS
+// ==============================
 
-  b.textContent =
-    ['▦','⚡','▤','♟','▣','⌂','♙','✓','⚠','◈','∑','▥','⚙'][i]
-    + '  ' + p;
+var icons = [
+  '▦',
+  '⚡',
+  '▤',
+  '♟',
+  '▣',
+  '⌂',
+  '♙',
+  '✓',
+  '⚠',
+  '◈',
+  '∑',
+  '▥',
+  '⚙'
+];
 
-  b.onclick = () => show(p);
+pages.forEach(function (page, index) {
 
-  nav.appendChild(b);
+  var button = document.createElement('button');
+
+  button.textContent =
+    icons[index] + '  ' + page;
+
+  button.onclick = function () {
+    show(page);
+  };
+
+  nav.appendChild(button);
 });
 
-$('#menuBtn').onclick = () =>
-  $('#sidebar').classList.toggle('open');
+var menuButton = $('#menuBtn');
 
+if (menuButton) {
+  menuButton.onclick = function () {
+    $('#sidebar').classList.toggle('open');
+  };
+}
+
+
+// ==============================
+// HELPERS
+// ==============================
 
 function teacherName(id) {
-  return D.teachers.find(x => x.id === id)?.name || id;
+
+  var teacher = D.teachers.find(function (x) {
+    return x.id === id;
+  });
+
+  return teacher ? teacher.name : id;
 }
 
 
-function card(label,value) {
-  return `
-    <div class="card">
-      <small>${label}</small>
-      <div class="kpi">${value}</div>
-    </div>
-  `;
+function card(label, value) {
+
+  return (
+    '<div class="card">' +
+      '<small>' + label + '</small>' +
+      '<div class="kpi">' + value + '</div>' +
+    '</div>'
+  );
 }
 
 
-function table(headers,rows) {
+function table(headers, rows) {
 
-  return `
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            ${headers.map(x => `<th>${x}</th>`).join('')}
-          </tr>
-        </thead>
+  var headerHTML = headers.map(function (x) {
+    return '<th>' + x + '</th>';
+  }).join('');
 
-        <tbody>
-          ${rows.map(r => `
-            <tr>
-              ${r.map(x => `<td>${x}</td>`).join('')}
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
+  var rowHTML = rows.map(function (row) {
+
+    return (
+      '<tr>' +
+
+      row.map(function (x) {
+        return '<td>' + x + '</td>';
+      }).join('') +
+
+      '</tr>'
+    );
+
+  }).join('');
+
+  return (
+    '<div class="table-wrap">' +
+      '<table>' +
+        '<thead>' +
+          '<tr>' +
+            headerHTML +
+          '</tr>' +
+        '</thead>' +
+
+        '<tbody>' +
+          rowHTML +
+        '</tbody>' +
+
+      '</table>' +
+    '</div>'
+  );
 }
 
 
 function persist() {
-  localStorage.setItem('smart_tt', JSON.stringify(result));
-  localStorage.setItem('smart_activity', JSON.stringify(activities));
+
+  localStorage.setItem(
+    'smart_tt',
+    JSON.stringify(result)
+  );
+
+  localStorage.setItem(
+    'smart_activity',
+    JSON.stringify(activities)
+  );
 }
 
 
-// ==========================================
+// ==============================
 // DASHBOARD
-// ==========================================
+// ==============================
 
 function dashboard() {
 
-  let avg = Attendance.average();
+  var avg = Attendance.average();
 
-  let today =
-    result.assignments
-      .filter(x => x.day === 0)
-      .slice(0,5);
+  var today = result.assignments
+    .filter(function (x) {
+      return x.day === 0;
+    })
+    .slice(0, 5);
 
-  content.innerHTML = `
+  var attendanceBars = D.attendance
+    .map(function (x) {
 
-    <div class="hero">
-      <div>
-        <h2>University Operations Dashboard</h2>
-        <p class="muted">
-          Live overview of scheduling, resources and attendance
-        </p>
-      </div>
+      return (
+        '<div class="bar" ' +
+        'style="height:' + Attendance.percent(x) + '%" ' +
+        'title="' + Attendance.percent(x) + '%">' +
+          '<span>' + x.subject + '</span>' +
+        '</div>'
+      );
 
-      <button class="btn"
-        onclick="show('Generate Timetable')">
-        Generate Timetable
-      </button>
-    </div>
+    })
+    .join('');
 
-    <div class="cards">
+  var roomList = D.rooms
+    .map(function (room) {
 
-      ${card('Total Students',120)}
-      ${card('Total Teachers',D.teachers.length)}
-      ${card('Total Subjects',D.subjects.length)}
-      ${card('Total Classrooms',D.rooms.length)}
+      var count = result.assignments
+        .filter(function (x) {
+          return x.room === room.id;
+        })
+        .length;
 
-      ${card('Classes Today',today.length)}
-      ${card('Average Attendance',avg+'%')}
-      ${card(
+      return (
+        '<li>' +
+          room.name +
+          ' <b>' + count + ' classes</b>' +
+        '</li>'
+      );
+
+    })
+    .join('');
+
+  var todayRows = today.map(function (x) {
+
+    return [
+      x.time,
+      x.subject,
+      x.teacherName,
+      x.roomName,
+      x.batch,
+      '<span class="badge">Scheduled</span>'
+    ];
+
+  });
+
+  var activityHTML = activities
+    .slice(0, 6)
+    .map(function (x) {
+      return '<li>✓ ' + x + '</li>';
+    })
+    .join('');
+
+  content.innerHTML =
+
+    '<div class="hero">' +
+
+      '<div>' +
+        '<h2>University Operations Dashboard</h2>' +
+        '<p class="muted">' +
+          'Live overview of scheduling, resources and attendance' +
+        '</p>' +
+      '</div>' +
+
+      '<button class="btn" id="dashboardGenerate">' +
+        'Generate Timetable' +
+      '</button>' +
+
+    '</div>' +
+
+    '<div class="cards">' +
+
+      card('Total Students', 120) +
+      card('Total Teachers', D.teachers.length) +
+      card('Total Subjects', D.subjects.length) +
+      card('Total Classrooms', D.rooms.length) +
+      card('Classes Today', today.length) +
+      card('Average Attendance', avg + '%') +
+      card(
         'Active Conflicts',
         ConflictTools.scan(result.assignments).length
-      )}
-      ${card('Available Rooms',D.rooms.length)}
+      ) +
+      card('Available Rooms', D.rooms.length) +
 
-    </div>
+    '</div>' +
 
-    <div class="grid2">
+    '<div class="grid2">' +
 
-      <div class="panel">
+      '<div class="panel">' +
+        '<h3>Weekly Attendance</h3>' +
+        '<div class="bar-chart">' +
+          attendanceBars +
+        '</div>' +
+      '</div>' +
 
-        <h3>Weekly Attendance</h3>
+      '<div class="panel">' +
+        '<h3>Classroom Utilization</h3>' +
+        '<ul class="activity">' +
+          roomList +
+        '</ul>' +
+      '</div>' +
 
-        <div class="bar-chart">
+    '</div>' +
 
-          ${D.attendance.map(x => `
-            <div
-              class="bar"
-              style="height:${Attendance.percent(x)}%"
-              title="${Attendance.percent(x)}%"
-            >
-              <span>${x.subject}</span>
-            </div>
-          `).join('')}
+    '<div class="panel">' +
+      '<h3>Today\'s Classes</h3>' +
+      table(
+        [
+          'Time',
+          'Subject',
+          'Teacher',
+          'Room',
+          'Batch',
+          'Status'
+        ],
+        todayRows
+      ) +
+    '</div>' +
 
-        </div>
+    '<div class="panel">' +
+      '<h3>Recent Activity</h3>' +
+      '<ul class="activity">' +
+        activityHTML +
+      '</ul>' +
+    '</div>';
 
-      </div>
+  var generateButton =
+    $('#dashboardGenerate');
 
-      <div class="panel">
-
-        <h3>Classroom Utilization</h3>
-
-        <ul class="activity">
-
-          ${D.rooms.map(r => {
-
-            let n =
-              result.assignments
-                .filter(x => x.room === r.id)
-                .length;
-
-            return `
-              <li>
-                ${r.name}
-                <b>${n} classes</b>
-              </li>
-            `;
-
-          }).join('')}
-
-        </ul>
-
-      </div>
-
-    </div>
-
-    <div class="panel">
-
-      <h3>Today's Classes</h3>
-
-      ${table(
-        ['Time','Subject','Teacher','Room','Batch','Status'],
-        today.map(x => [
-          x.time,
-          x.subject,
-          x.teacherName,
-          x.roomName,
-          x.batch,
-          '<span class="badge">Scheduled</span>'
-        ])
-      )}
-
-    </div>
-
-    <div class="panel">
-
-      <h3>Recent Activity</h3>
-
-      <ul class="activity">
-
-        ${activities.slice(0,6)
-          .map(x => `<li>✓ ${x}</li>`)
-          .join('')}
-
-      </ul>
-
-    </div>
-  `;
+  if (generateButton) {
+    generateButton.onclick = function () {
+      show('Generate Timetable');
+    };
+  }
 }
 
 
-// ==========================================
-// TIMETABLE GENERATOR
-// ==========================================
+// ==============================
+// GENERATOR
+// ==============================
 
 function generator() {
 
-  content.innerHTML = `
+  var totalWeekly =
+    D.subjects.reduce(function (sum, x) {
+      return sum + x.weekly;
+    }, 0);
 
-    <div class="hero">
-      <div>
-        <h2>Smart Timetable Generator</h2>
-        <p class="muted">
-          Constraint-aware Greedy + Backtracking scheduling
-        </p>
-      </div>
-    </div>
+  var steps = [
+    'Loading constraints',
+    'Sorting classes',
+    'Checking teacher availability',
+    'Checking classroom availability',
+    'Greedy slot assignment',
+    'Conflict detection',
+    'Backtracking when necessary',
+    'Final optimization',
+    'Timetable generated'
+  ];
 
-    <div class="panel">
+  var stepsHTML =
+    steps.map(function (x) {
+      return '<div class="step">' + x + '</div>';
+    }).join('');
 
-      <div class="form-grid">
+  content.innerHTML =
 
-        <div class="field">
-          <label>Semester</label>
-          <input value="5">
-        </div>
+    '<div class="hero">' +
 
-        <div class="field">
-          <label>Batch</label>
-          <input value="CSE-A">
-        </div>
+      '<div>' +
+        '<h2>Smart Timetable Generator</h2>' +
+        '<p class="muted">' +
+          'Constraint-aware Greedy + Backtracking scheduling' +
+        '</p>' +
+      '</div>' +
 
-        <div class="field">
-          <label>Subjects</label>
-          <input value="${D.subjects.length}">
-        </div>
+    '</div>' +
 
-        <div class="field">
-          <label>Teachers</label>
-          <input value="${D.teachers.length}">
-        </div>
+    '<div class="panel">' +
 
-        <div class="field">
-          <label>Classrooms</label>
-          <input value="${D.rooms.length}">
-        </div>
+      '<div class="form-grid">' +
 
-        <div class="field">
-          <label>Working Days</label>
-          <input value="${D.meta.workingDays.length}">
-        </div>
+        '<div class="field">' +
+          '<label>Semester</label>' +
+          '<input value="5">' +
+        '</div>' +
 
-        <div class="field">
-          <label>Starting Time</label>
-          <input value="09:00">
-        </div>
+        '<div class="field">' +
+          '<label>Batch</label>' +
+          '<input value="CSE-A">' +
+        '</div>' +
 
-        <div class="field">
-          <label>Ending Time</label>
-          <input value="16:00">
-        </div>
+        '<div class="field">' +
+          '<label>Subjects</label>' +
+          '<input value="' + D.subjects.length + '">' +
+        '</div>' +
 
-        <div class="field">
-          <label>Classes / Week</label>
-          <input value="${
-            D.subjects.reduce((a,x) => a + x.weekly,0)
-          }">
-        </div>
+        '<div class="field">' +
+          '<label>Teachers</label>' +
+          '<input value="' + D.teachers.length + '">' +
+        '</div>' +
 
-      </div>
+        '<div class="field">' +
+          '<label>Classrooms</label>' +
+          '<input value="' + D.rooms.length + '">' +
+        '</div>' +
 
-      <br>
+        '<div class="field">' +
+          '<label>Working Days</label>' +
+          '<input value="' + D.meta.workingDays.length + '">' +
+        '</div>' +
 
-      <button class="btn" id="generateBtn">
-        GENERATE OPTIMIZED TIMETABLE
-      </button>
+        '<div class="field">' +
+          '<label>Starting Time</label>' +
+          '<input value="09:00">' +
+        '</div>' +
 
-      <div class="progress-list">
+        '<div class="field">' +
+          '<label>Ending Time</label>' +
+          '<input value="16:00">' +
+        '</div>' +
 
-        ${[
-          'Loading constraints',
-          'Sorting classes',
-          'Checking teacher availability',
-          'Checking classroom availability',
-          'Greedy slot assignment',
-          'Conflict detection',
-          'Backtracking when necessary',
-          'Final optimization',
-          'Timetable generated'
-        ].map(x =>
-          `<div class="step">${x}</div>`
-        ).join('')}
+        '<div class="field">' +
+          '<label>Classes / Week</label>' +
+          '<input value="' + totalWeekly + '">' +
+        '</div>' +
 
-      </div>
+      '</div>' +
 
-      <div id="genResult"></div>
+      '<br>' +
 
-    </div>
-  `;
+      '<button class="btn" id="generateBtn">' +
+        'GENERATE OPTIMIZED TIMETABLE' +
+      '</button>' +
 
+      '<div class="progress-list">' +
+        stepsHTML +
+      '</div>' +
 
-  $('#generateBtn').onclick = async () => {
+      '<div id="genResult"></div>' +
 
-    let b = $('#generateBtn');
+    '</div>';
 
-    b.disabled = true;
+  $('#generateBtn').onclick =
+    async function () {
 
-    let ss =
-      [...document.querySelectorAll('.step')];
+      var button = $('#generateBtn');
 
-    for (let s of ss) {
+      button.disabled = true;
 
-      s.classList.add('done');
+      var stepElements =
+        Array.from(
+          document.querySelectorAll('.step')
+        );
 
-      await new Promise(
-        r => setTimeout(r,90)
+      for (
+        var i = 0;
+        i < stepElements.length;
+        i++
+      ) {
+
+        stepElements[i]
+          .classList
+          .add('done');
+
+        await new Promise(function (resolve) {
+          setTimeout(resolve, 90);
+        });
+      }
+
+      var start = performance.now();
+
+      result = Scheduler.generate();
+
+      var ms =
+        (performance.now() - start)
+          .toFixed(2);
+
+      activities.unshift(
+        'Timetable regenerated: ' +
+        result.assignments.length +
+        ' classes, ' +
+        result.stats.finalConflicts +
+        ' final conflicts'
       );
-    }
 
-    let t = performance.now();
+      persist();
 
-    result = Scheduler.generate();
+      var metrics = [
+        ['Execution Time', ms + ' ms'],
+        [
+          'Assignments Attempted',
+          result.stats.attempts
+        ],
+        [
+          'Conflicts Detected',
+          result.stats.conflicts
+        ],
+        [
+          'Conflicts Resolved',
+          result.stats.conflicts -
+          result.stats.finalConflicts
+        ],
+        [
+          'Backtracking Operations',
+          result.stats.backtracks
+        ],
+        [
+          'Room Utilization',
+          result.stats.roomUtilization + '%'
+        ],
+        [
+          'Final Conflicts',
+          result.stats.finalConflicts
+        ]
+      ];
 
-    let ms =
-      (performance.now() - t).toFixed(2);
+      var metricHTML =
+        metrics.map(function (x) {
 
-    activities.unshift(
-      `Timetable regenerated: ${result.assignments.length} classes, ${result.stats.finalConflicts} final conflicts`
-    );
+          return (
+            '<div>' +
+              '<strong>' + x[1] + '</strong>' +
+              '<small>' + x[0] + '</small>' +
+            '</div>'
+          );
 
-    persist();
+        }).join('');
 
-    $('#genResult').innerHTML = `
+      $('#genResult').innerHTML =
 
-      <div class="notice good">
+        '<div class="notice good">' +
 
-        ${
-          result.ok
-          ? '✓ Optimized timetable generated successfully'
-          : 'No complete timetable found'
-        }
+          (
+            result.ok
+              ? '✓ Optimized timetable generated successfully'
+              : 'No complete timetable found'
+          ) +
 
-      </div>
+        '</div>' +
 
-      <div class="metrics">
+        '<div class="metrics">' +
+          metricHTML +
+        '</div>';
 
-        ${[
-          ['Execution Time',ms+' ms'],
-          ['Assignments Attempted',result.stats.attempts],
-          ['Conflicts Detected',result.stats.conflicts],
-          ['Conflicts Resolved',
-            result.stats.conflicts -
-            result.stats.finalConflicts
-          ],
-          ['Backtracking Operations',
-            result.stats.backtracks
-          ],
-          ['Room Utilization',
-            result.stats.roomUtilization+'%'
-          ],
-          ['Final Conflicts',
-            result.stats.finalConflicts
-          ]
-        ].map(x => `
-
-          <div>
-            <strong>${x[1]}</strong>
-            <small>${x[0]}</small>
-          </div>
-
-        `).join('')}
-
-      </div>
-    `;
-
-    b.disabled = false;
-  };
+      button.disabled = false;
+    };
 }
 
 
-// ==========================================
+// ==============================
 // VIEW TIMETABLE
-// ==========================================
+// ==============================
 
 function timetable() {
 
-  let slots =
-    ['09:00','10:00','11:00','13:00','14:00','15:00'];
+  var slots = [
+    '09:00',
+    '10:00',
+    '11:00',
+    '13:00',
+    '14:00',
+    '15:00'
+  ];
 
-  content.innerHTML = `
+  var grid =
+    '<div class="tt-head">Time</div>';
 
-    <div class="hero">
+  D.meta.workingDays.forEach(function (day) {
+    grid +=
+      '<div class="tt-head">' +
+        day +
+      '</div>';
+  });
 
-      <div>
-        <h2>University Timetable</h2>
-        <p class="muted">
-          Semester 5 · CSE-A
-        </p>
-      </div>
+  slots.forEach(function (slot, slotIndex) {
 
-      <button
-        class="btn secondary"
-        onclick="window.print()">
-        Print Timetable
-      </button>
+    grid +=
+      '<div class="tt-time">' +
+        slot +
+      '</div>';
 
-    </div>
+    D.meta.workingDays
+      .forEach(function (day, dayIndex) {
 
-    <div class="panel table-wrap">
-
-      <div class="timetable">
-
-        <div class="tt-head">Time</div>
-
-        ${D.meta.workingDays
-          .map(x =>
-            `<div class="tt-head">${x}</div>`
-          )
-          .join('')}
-
-        ${slots.map((sl,si) => `
-
-          <div class="tt-time">${sl}</div>
-
-          ${D.meta.workingDays.map((d,di) => {
-
-            let xs =
-              result.assignments.filter(
-                x =>
-                  x.day === di &&
-                  x.slot === si
+        var classes =
+          result.assignments.filter(
+            function (x) {
+              return (
+                x.day === dayIndex &&
+                x.slot === slotIndex
               );
+            }
+          );
 
-            return `
+        var chips =
+          classes.map(function (x) {
 
-              <div class="tt-cell">
+            return (
+              '<div class="class-chip">' +
+                '<b>' + x.subject + '</b><br>' +
+                x.teacherName + '<br>' +
+                x.roomName +
+              '</div>'
+            );
 
-                ${xs.map(x => `
+          }).join('');
 
-                  <div class="class-chip">
+        grid +=
+          '<div class="tt-cell">' +
+            chips +
+          '</div>';
+      });
+  });
 
-                    <b>${x.subject}</b><br>
+  content.innerHTML =
 
-                    ${x.teacherName}<br>
+    '<div class="hero">' +
 
-                    ${x.roomName}
+      '<div>' +
+        '<h2>University Timetable</h2>' +
+        '<p class="muted">' +
+          'Semester 5 · CSE-A' +
+        '</p>' +
+      '</div>' +
 
-                  </div>
+      '<button class="btn secondary" id="printTimetable">' +
+        'Print Timetable' +
+      '</button>' +
 
-                `).join('')}
+    '</div>' +
 
-              </div>
-            `;
+    '<div class="panel table-wrap">' +
 
-          }).join('')}
+      '<div class="timetable">' +
+        grid +
+      '</div>' +
 
-        `).join('')}
+    '</div>';
 
-      </div>
-
-    </div>
-  `;
+  $('#printTimetable').onclick =
+    function () {
+      window.print();
+    };
 }
 
 
-// ==========================================
-// ENTITY TABLES
-// ==========================================
+// ==============================
+// ENTITY PAGES
+// ==============================
 
 function entityPage(type) {
 
-  let cfg = {
+  var config = {
 
     Teachers: [
       D.teachers,
-      ['ID','Name','Subject','Availability'],
-      x => [
-        x.id,
-        x.name,
-        x.subject,
-        x.days.length+' days'
-      ]
+
+      [
+        'ID',
+        'Name',
+        'Subject',
+        'Availability'
+      ],
+
+      function (x) {
+        return [
+          x.id,
+          x.name,
+          x.subject,
+          x.days.length + ' days'
+        ];
+      }
     ],
 
     Subjects: [
       D.subjects,
-      ['Code','Subject','Teacher','Weekly Classes','Students'],
-      x => [
-        x.code,
-        x.name,
-        teacherName(x.teacher),
-        x.weekly,
-        x.students
-      ]
+
+      [
+        'Code',
+        'Subject',
+        'Teacher',
+        'Weekly Classes',
+        'Students'
+      ],
+
+      function (x) {
+        return [
+          x.code,
+          x.name,
+          teacherName(x.teacher),
+          x.weekly,
+          x.students
+        ];
+      }
     ],
 
     Classrooms: [
       D.rooms,
-      ['ID','Room','Capacity','Type'],
-      x => [
-        x.id,
-        x.name,
-        x.capacity,
-        x.type
-      ]
+
+      [
+        'ID',
+        'Room',
+        'Capacity',
+        'Type'
+      ],
+
+      function (x) {
+        return [
+          x.id,
+          x.name,
+          x.capacity,
+          x.type
+        ];
+      }
     ],
 
     Students: [
       D.students,
-      ['ID','Student','Batch'],
-      x => [
-        x.id,
-        x.name,
-        x.batch
-      ]
+
+      [
+        'ID',
+        'Student',
+        'Batch'
+      ],
+
+      function (x) {
+        return [
+          x.id,
+          x.name,
+          x.batch
+        ];
+      }
     ]
 
-  }[type];
+  };
 
+  var cfg = config[type];
 
-  content.innerHTML = `
+  content.innerHTML =
 
-    <div class="hero">
+    '<div class="hero">' +
 
-      <div>
-        <h2>${type}</h2>
+      '<div>' +
+        '<h2>' + type + '</h2>' +
+        '<p class="muted">' +
+          'Search and review university ' +
+          type.toLowerCase() +
+        '</p>' +
+      '</div>' +
 
-        <p class="muted">
-          Search and review university ${type.toLowerCase()}
-        </p>
-      </div>
+      '<input class="search" ' +
+        'id="searchBox" ' +
+        'placeholder="Search ' +
+        type.toLowerCase() +
+        '">' +
 
-      <input
-        class="search"
-        id="searchBox"
-        placeholder="Search ${type.toLowerCase()}">
-    </div>
+    '</div>' +
 
-    <div class="panel" id="entityTable"></div>
-  `;
+    '<div class="panel" id="entityTable"></div>';
 
+  function render() {
 
-  let render = () => {
-
-    let q =
+    var q =
       $('#searchBox')
         .value
         .toLowerCase();
 
-    let rows =
+    var rows =
       cfg[0]
-        .filter(
-          x =>
-            JSON.stringify(x)
-              .toLowerCase()
-              .includes(q)
-        )
+        .filter(function (x) {
+
+          return JSON.stringify(x)
+            .toLowerCase()
+            .includes(q);
+
+        })
         .map(cfg[2]);
 
     $('#entityTable').innerHTML =
-      table(cfg[1],rows);
-  };
-
+      table(cfg[1], rows);
+  }
 
   $('#searchBox').oninput = render;
 
@@ -886,29 +1218,50 @@ function entityPage(type) {
 }
 
 
-// ==========================================
-// ATTENDANCE
-// ==========================================
+// ==============================
+// ATTENDANCE PAGE
+// ==============================
 
 function attendance() {
 
-  content.innerHTML = `
+  var rows =
+    D.attendance.map(function (x) {
 
-    <div class="hero">
+      var p = Attendance.percent(x);
 
-      <div>
-        <h2>Attendance Management</h2>
+      return [
+        x.subject,
+        x.attended,
+        x.held,
+        p + '%',
 
-        <p class="muted">
-          Subject-wise attendance with 75% eligibility warning
-        </p>
-      </div>
+        '<span class="badge ' +
+        (p < 75 ? 'danger' : '') +
+        '">' +
+        (p < 75 ? 'Below 75%' : 'Eligible') +
+        '</span>'
+      ];
 
-    </div>
+    });
 
-    <div class="panel">
+  content.innerHTML =
 
-      ${table(
+    '<div class="hero">' +
+
+      '<div>' +
+        '<h2>Attendance Management</h2>' +
+
+        '<p class="muted">' +
+          'Subject-wise attendance with 75% eligibility warning' +
+        '</p>' +
+
+      '</div>' +
+
+    '</div>' +
+
+    '<div class="panel">' +
+
+      table(
         [
           'Subject',
           'Attended',
@@ -916,108 +1269,99 @@ function attendance() {
           'Percentage',
           'Status'
         ],
+        rows
+      ) +
 
-        D.attendance.map(x => {
-
-          let p = Attendance.percent(x);
-
-          return [
-            x.subject,
-            x.attended,
-            x.held,
-            p+'%',
-            `<span class="badge ${p<75?'danger':''}">
-              ${p<75?'Below 75%':'Eligible'}
-            </span>`
-          ];
-
-        })
-      )}
-
-    </div>
-  `;
+    '</div>';
 }
 
 
-// ==========================================
-// CONFLICTS
-// ==========================================
+// ==============================
+// CONFLICT PAGE
+// ==============================
 
 function conflicts() {
 
-  let cs =
-    ConflictTools.scan(result.assignments);
+  var conflicts =
+    ConflictTools.scan(
+      result.assignments
+    );
 
-  content.innerHTML = `
+  content.innerHTML =
 
-    <div class="hero">
+    '<div class="hero">' +
 
-      <div>
+      '<div>' +
 
-        <h2>Conflict Detection</h2>
+        '<h2>Conflict Detection</h2>' +
 
-        <p class="muted">
-          Teacher, classroom, batch, capacity and availability validation
-        </p>
+        '<p class="muted">' +
+          'Teacher, classroom, batch, capacity and availability validation' +
+        '</p>' +
 
-      </div>
+      '</div>' +
 
-      <button
-        class="btn"
-        onclick="show('Generate Timetable')">
-        Resolve / Regenerate
-      </button>
+      '<button class="btn" id="resolveButton">' +
+        'Resolve / Regenerate' +
+      '</button>' +
 
-    </div>
+    '</div>' +
 
-    <div class="notice ${cs.length?'':'good'}">
+    '<div class="notice ' +
+      (conflicts.length ? '' : 'good') +
+      '">' +
 
-      ${
-        cs.length
-        ? `⚠ ${cs.length} active schedule conflicts detected`
-        : '✓ No active timetable conflicts detected'
-      }
+      (
+        conflicts.length
+          ? '⚠ ' +
+            conflicts.length +
+            ' active schedule conflicts detected'
+          : '✓ No active timetable conflicts detected'
+      ) +
 
-    </div>
+    '</div>' +
 
-    <br>
+    '<br>' +
 
-    <div class="cards">
+    '<div class="cards">' +
 
-      ${card('Teacher conflicts',0)}
-      ${card('Room conflicts',0)}
-      ${card('Batch conflicts',0)}
-      ${card('Capacity violations',0)}
+      card('Teacher conflicts', 0) +
+      card('Room conflicts', 0) +
+      card('Batch conflicts', 0) +
+      card('Capacity violations', 0) +
 
-    </div>
-  `;
+    '</div>';
+
+  $('#resolveButton').onclick =
+    function () {
+      show('Generate Timetable');
+    };
 }
 
 
-// ==========================================
-// VISUALIZER
-// ==========================================
+// ==============================
+// ALGORITHM VISUALIZER PAGE
+// ==============================
 
 function visualizer() {
 
-  content.innerHTML = `
+  content.innerHTML =
 
-    <div class="hero">
+    '<div class="hero">' +
 
-      <div>
+      '<div>' +
 
-        <h2>Algorithm Visualizer</h2>
+        '<h2>Algorithm Visualizer</h2>' +
 
-        <p class="muted">
-          Follow the scheduling decision pipeline
-        </p>
+        '<p class="muted">' +
+          'Follow the scheduling decision pipeline' +
+        '</p>' +
 
-      </div>
+      '</div>' +
 
-    </div>
+    '</div>' +
 
-    <div class="panel" id="viz"></div>
-  `;
+    '<div class="panel" id="viz"></div>';
 
   renderAlgorithmVisualizer(
     $('#viz'),
@@ -1026,324 +1370,341 @@ function visualizer() {
 }
 
 
-// ==========================================
+// ==============================
 // ALGORITHM ANALYSIS
-// ==========================================
+// ==============================
 
 function analysis() {
 
-  content.innerHTML = `
+  content.innerHTML =
 
-    <div class="hero">
+    '<div class="hero">' +
 
-      <div>
+      '<div>' +
 
-        <h2>Algorithm Analysis</h2>
+        '<h2>Algorithm Analysis</h2>' +
 
-        <p class="muted">
-          DAA concepts implemented in both browser workflow and C engine
-        </p>
+        '<p class="muted">' +
+          'DAA concepts implemented in both browser workflow and C engine' +
+        '</p>' +
 
-      </div>
+      '</div>' +
 
-    </div>
+    '</div>' +
 
-    <div class="panel">
+    '<div class="panel">' +
 
-      <h3>Algorithms</h3>
+      '<h3>Algorithms</h3>' +
 
-      <ul class="activity">
+      '<ul class="activity">' +
 
-        <li>
-          <b>Sorting:</b>
-          constrained classes are prioritized using
-          difficulty = priority, class size and weekly frequency.
-        </li>
+        '<li>' +
+          '<b>Sorting:</b> ' +
+          'constrained classes are prioritized using priority, class size and weekly frequency.' +
+        '</li>' +
 
-        <li>
-          <b>Greedy:</b>
-          tries earliest valid day/time and the smallest room that fits.
-        </li>
+        '<li>' +
+          '<b>Greedy:</b> ' +
+          'tries earliest valid day/time and the smallest room that fits.' +
+        '</li>' +
 
-        <li>
-          <b>Conflict Detection:</b>
-          rejects teacher, room, batch, capacity and availability clashes.
-        </li>
+        '<li>' +
+          '<b>Conflict Detection:</b> ' +
+          'rejects teacher, room, batch, capacity and availability clashes.' +
+        '</li>' +
 
-        <li>
-          <b>Backtracking:</b>
-          recursively undoes a prior assignment if later classes become impossible.
-        </li>
+        '<li>' +
+          '<b>Backtracking:</b> ' +
+          'recursively undoes a prior assignment if later classes become impossible.' +
+        '</li>' +
 
-        <li>
-          <b>Searching:</b>
-          explicit entity lookup is demonstrated in the C engine.
-        </li>
+        '<li>' +
+          '<b>Searching:</b> ' +
+          'explicit entity lookup is demonstrated in the C engine.' +
+        '</li>' +
 
-      </ul>
+      '</ul>' +
 
-    </div>
+    '</div>' +
 
-    <div class="panel">
+    '<div class="panel">' +
 
-      <h3>Complexity</h3>
+      '<h3>Complexity</h3>' +
 
-      <p>
-        Let C = class meetings,
-        D = days,
-        S = slots and
-        R = rooms.
-      </p>
+      '<p>' +
+        'Let C = class meetings, D = days, S = slots and R = rooms.' +
+      '</p>' +
 
-      <p>
-        Greedy candidate scan is approximately
-        O(C · D · S · R · C)
-        with linear conflict scanning.
-      </p>
+      '<p>' +
+        'Greedy candidate scan is approximately O(C · D · S · R · C) with linear conflict scanning.' +
+      '</p>' +
 
-      <p>
-        Backtracking has exponential worst-case complexity.
-      </p>
+      '<p>' +
+        'Backtracking has exponential worst-case complexity.' +
+      '</p>' +
 
-      <p>
-        Insertion sort is O(n²);
-        linear search is O(n).
-      </p>
+      '<p>' +
+        'Insertion sort is O(n²); linear search is O(n).' +
+      '</p>' +
 
-    </div>
+    '</div>' +
 
-    <div class="panel">
+    '<div class="panel">' +
 
-      <h3>C Viva Proof</h3>
+      '<h3>C Viva Proof</h3>' +
 
-      <pre class="code">cd c-engine
-make
-./timetable_engine</pre>
+      '<pre class="code">' +
+        'cd c-engine\n' +
+        'make\n' +
+        './timetable_engine' +
+      '</pre>' +
 
-      <p class="muted">
-        The executable prints the generated timetable plus actual attempts,
-        rejected conflicts and backtracking count.
-      </p>
+      '<p class="muted">' +
+        'The executable prints the generated timetable plus actual attempts, rejected conflicts and backtracking count.' +
+      '</p>' +
 
-    </div>
-  `;
+    '</div>';
 }
 
 
-// ==========================================
+// ==============================
 // REPORTS
-// ==========================================
+// ==============================
 
 function reports() {
 
-  let low =
-    D.attendance.filter(
-      x => Attendance.percent(x) < 75
-    );
+  var low =
+    D.attendance.filter(function (x) {
+      return Attendance.percent(x) < 75;
+    });
 
-  content.innerHTML = `
+  var rows =
+    low.map(function (x) {
 
-    <div class="hero">
+      return [
+        x.subject,
+        Attendance.percent(x) + '%',
+        'Attendance improvement required'
+      ];
 
-      <div>
+    });
 
-        <h2>Reports</h2>
+  content.innerHTML =
 
-        <p class="muted">
-          Ready-to-present operational summary
-        </p>
+    '<div class="hero">' +
 
-      </div>
+      '<div>' +
 
-      <button
-        class="btn secondary"
-        onclick="window.print()">
-        Print Report
-      </button>
+        '<h2>Reports</h2>' +
 
-    </div>
+        '<p class="muted">' +
+          'Ready-to-present operational summary' +
+        '</p>' +
 
-    <div class="cards">
+      '</div>' +
 
-      ${card(
+      '<button class="btn secondary" id="printReport">' +
+        'Print Report' +
+      '</button>' +
+
+    '</div>' +
+
+    '<div class="cards">' +
+
+      card(
         'Scheduled Classes',
         result.assignments.length
-      )}
+      ) +
 
-      ${card(
+      card(
         'Final Conflicts',
         result.stats.finalConflicts
-      )}
+      ) +
 
-      ${card(
+      card(
         'Average Attendance',
-        Attendance.average()+'%'
-      )}
+        Attendance.average() + '%'
+      ) +
 
-      ${card(
+      card(
         'Below 75%',
         low.length
-      )}
+      ) +
 
-    </div>
+    '</div>' +
 
-    <br>
+    '<br>' +
 
-    <div class="panel">
+    '<div class="panel">' +
 
-      <h3>Attendance Risk Report</h3>
+      '<h3>Attendance Risk Report</h3>' +
 
-      ${table(
-        ['Subject','Attendance','Action'],
+      table(
+        [
+          'Subject',
+          'Attendance',
+          'Action'
+        ],
+        rows
+      ) +
 
-        low.map(x => [
-          x.subject,
-          Attendance.percent(x)+'%',
-          'Attendance improvement required'
-        ])
-      )}
+    '</div>';
 
-    </div>
-  `;
+  $('#printReport').onclick =
+    function () {
+      window.print();
+    };
 }
 
 
-// ==========================================
+// ==============================
 // SETTINGS
-// ==========================================
+// ==============================
 
 function settings() {
 
-  content.innerHTML = `
+  var university =
+    localStorage.getItem('uni') ||
+    'Smart University';
 
-    <div class="hero">
+  var department =
+    localStorage.getItem('dept') ||
+    'CSE Department';
 
-      <div>
+  content.innerHTML =
 
-        <h2>Settings</h2>
+    '<div class="hero">' +
 
-        <p class="muted">
-          Local demonstration preferences
-        </p>
+      '<div>' +
 
-      </div>
+        '<h2>Settings</h2>' +
 
-    </div>
+        '<p class="muted">' +
+          'Local demonstration preferences' +
+        '</p>' +
 
-    <div class="panel">
+      '</div>' +
 
-      <div class="form-grid">
+    '</div>' +
 
-        <div class="field">
+    '<div class="panel">' +
 
-          <label>University Name</label>
+      '<div class="form-grid">' +
 
-          <input
-            id="uni"
-            value="${
-              localStorage.getItem('uni')
-              || 'Smart University'
-            }">
+        '<div class="field">' +
 
-        </div>
+          '<label>University Name</label>' +
 
-        <div class="field">
+          '<input id="uni" value="' +
+            university +
+          '">' +
 
-          <label>Department</label>
+        '</div>' +
 
-          <input
-            id="dept"
-            value="${
-              localStorage.getItem('dept')
-              || 'CSE Department'
-            }">
+        '<div class="field">' +
 
-        </div>
+          '<label>Department</label>' +
 
-        <div class="field">
+          '<input id="dept" value="' +
+            department +
+          '">' +
 
-          <label>Minimum Attendance</label>
+        '</div>' +
 
-          <input value="75%">
+        '<div class="field">' +
 
-        </div>
+          '<label>Minimum Attendance</label>' +
 
-      </div>
+          '<input value="75%">' +
 
-      <br>
+        '</div>' +
 
-      <button
-        class="btn"
-        id="saveSettings">
-        Save Settings
-      </button>
+      '</div>' +
 
-      <div id="saved"></div>
+      '<br>' +
 
-    </div>
-  `;
+      '<button class="btn" id="saveSettings">' +
+        'Save Settings' +
+      '</button>' +
 
+      '<div id="saved"></div>' +
 
-  $('#saveSettings').onclick = () => {
+    '</div>';
 
-    localStorage.setItem(
-      'uni',
-      $('#uni').value
-    );
+  $('#saveSettings').onclick =
+    function () {
 
-    localStorage.setItem(
-      'dept',
-      $('#dept').value
-    );
+      localStorage.setItem(
+        'uni',
+        $('#uni').value
+      );
 
-    $('#saved').innerHTML =
-      '<div class="notice good">✓ Settings saved in this browser.</div>';
+      localStorage.setItem(
+        'dept',
+        $('#dept').value
+      );
 
-    activities.unshift(
-      'Settings updated'
-    );
+      $('#saved').innerHTML =
+        '<div class="notice good">' +
+          '✓ Settings saved in this browser.' +
+        '</div>';
 
-    persist();
-  };
+      activities.unshift(
+        'Settings updated'
+      );
+
+      persist();
+    };
 }
 
 
-// ==========================================
-// PAGE NAVIGATION
-// ==========================================
+// ==============================
+// PAGE SWITCHING
+// ==============================
 
-function show(p) {
+function show(page) {
 
-  $('#pageTitle').textContent = p;
+  $('#pageTitle').textContent = page;
 
-  [...nav.children].forEach(
-    x =>
-      x.classList.toggle(
+  Array.from(nav.children)
+    .forEach(function (button) {
+
+      button.classList.toggle(
         'active',
-        x.textContent.trim().endsWith(p)
-      )
-  );
+        button.textContent
+          .trim()
+          .endsWith(page)
+      );
 
-  $('#sidebar').classList.remove('open');
+    });
 
-  ({
+  $('#sidebar')
+    .classList
+    .remove('open');
+
+  var routes = {
+
     Dashboard: dashboard,
 
     'Generate Timetable': generator,
 
     'View Timetable': timetable,
 
-    Teachers:
-      () => entityPage('Teachers'),
+    Teachers: function () {
+      entityPage('Teachers');
+    },
 
-    Subjects:
-      () => entityPage('Subjects'),
+    Subjects: function () {
+      entityPage('Subjects');
+    },
 
-    Classrooms:
-      () => entityPage('Classrooms'),
+    Classrooms: function () {
+      entityPage('Classrooms');
+    },
 
-    Students:
-      () => entityPage('Students'),
+    Students: function () {
+      entityPage('Students');
+    },
 
     Attendance: attendance,
 
@@ -1356,14 +1717,20 @@ function show(p) {
     Reports: reports,
 
     Settings: settings
+  };
 
-  }[p] || dashboard)();
+  var route =
+    routes[page] || dashboard;
+
+  route();
 }
 
 
 window.show = show;
 
 
-// START WEBSITE
+// ==============================
+// START APPLICATION
+// ==============================
+
 show('Dashboard');
-```
