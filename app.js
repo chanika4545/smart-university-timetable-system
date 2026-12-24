@@ -245,7 +245,7 @@ window.Scheduler = (() => {
 
 window.renderAlgorithmVisualizer = (el,stats) => {
 
-  el.innerHTML = `
+ el.innerHTML = `
     <div class="flow">
       <b>Sort constrained classes</b>
       <span>→</span>
