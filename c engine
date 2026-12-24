@@ -1,0 +1,73 @@
+#include <string.h>
+#include "algorithms.h"
+static int difficulty(Subject *s){ return s->priority*1000 + s->students*10 + s->classesPerWeek; }
+/* DAA SORTING: insertion sort prioritizes the most constrained/difficult classes. */
+void sort_subjects_by_difficulty(Subject a[], int n){ for(int i=1;i<n;i++){ Subject key=a[i]; int j=i-1; while(j>=0 && difficulty(&a[j])<difficulty(&key)){a[j+1]=a[j];j--;} a[j+1]=key; } }
+/* DAA SEARCHING: linear search is intentionally explicit for viva demonstration. */
+int search_subject(Subject a[], int n, const char *code){ for(int i=0;i<n;i++) if(strcmp(a[i].code,code)==0) return i; return -1; }
+int search_room(Room a[], int n, const char *name){ for(int i=0;i<n;i++) if(strcmp(a[i].name,name)==0) return i; return -1; }
+
+#ifndef ALGORITHMS_H
+#define ALGORITHMS_H
+#include "timetable.h"
+void sort_subjects_by_difficulty(Subject a[], int n);
+int search_subject(Subject a[], int n, const char *code);
+int search_room(Room a[], int n, const char *name);
+#endif
+
+#include <stdio.h>
+#include "timetable.h"
+#include "algorithms.h"
+int main(void){
+ Subject s[]={ {"DAA","Dr. A. Sharma","CSE-A",62,5,4,31},{"OS","Prof. N. Verma","CSE-A",62,4,3,15},{"DBMS","Dr. R. Mehta","CSE-A",62,4,3,23},{"AIML","Prof. P. Singh","CSE-A",62,5,3,30},{"CN","Dr. K. Joshi","CSE-A",62,3,2,29} };
+ Room r[]={{"C-301",70},{"C-302",65},{"Lab-1",70},{"Seminar Hall",120}}; int sn=5,rn=4,n=0; Assignment a[MAX_ASSIGNMENTS]; Stats st;
+ sort_subjects_by_difficulty(s,sn); printf("Smart University C DAA Timetable Engine\n=======================================\n");
+ if(!generate_timetable(s,sn,r,rn,a,&n,&st)){puts("No valid timetable found.");return 1;}
+ const char *days[]={"Mon","Tue","Wed","Thu","Fri"}; const char *times[]={"09:00","10:00","11:00","13:00","14:00","15:00"};
+ for(int i=0;i<n;i++) printf("%-4s %-3s %-5s %-12s %-16s\n",days[a[i].day],times[a[i].slot],s[a[i].subjectIndex].code,r[a[i].roomIndex].name,s[a[i].subjectIndex].teacher);
+ printf("\nAssignments: %d\nAttempts: %ld\nConflicts detected: %ld\nBacktracking operations: %ld\nFinal conflicts: 0\n",n,st.attempts,st.conflicts,st.backtracks); return 0;
+}
+
+CC=cc
+CFLAGS=-std=c11 -Wall -Wextra -pedantic -O2
+TARGET=timetable_engine
+SRC=main.c timetable.c algorithms.c
+all: $(TARGET)
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+clean:
+	rm -f $(TARGET)
+run: all
+	./$(TARGET)
+
+#include <string.h>
+#include "timetable.h"
+/* DAA CONFLICT DETECTION: capacity, teacher, batch and room constraints. */
+int has_conflict(Assignment a[], int count, Subject s[], int si, int day, int slot, int ri, Room rooms[], Stats *st){
+ if(rooms[ri].capacity<s[si].students){st->conflicts++;return 1;}
+ if(!(s[si].availableMask&(1u<<day))){st->conflicts++;return 1;}
+ for(int i=0;i<count;i++) if(a[i].day==day&&a[i].slot==slot){ Subject *old=&s[a[i].subjectIndex]; if(a[i].roomIndex==ri||strcmp(old->teacher,s[si].teacher)==0||strcmp(old->batch,s[si].batch)==0){st->conflicts++;return 1;} }
+ return 0;
+}
+static int solve(int k,int total,int classSub[],Subject s[],Room r[],int rn,Assignment a[],Stats *st){
+ if(k==total) return 1;
+ int si=classSub[k];
+ /* DAA GREEDY: candidates are tried in deterministic day/slot/smallest-fitting-room order. */
+ for(int d=0;d<DAYS;d++) for(int sl=0;sl<SLOTS;sl++) for(int ri=0;ri<rn;ri++){ st->attempts++; if(has_conflict(a,k,s,si,d,sl,ri,r,st))continue; a[k]=(Assignment){si,d,sl,ri}; if(solve(k+1,total,classSub,s,r,rn,a,st))return 1; st->backtracks++; /* DAA BACKTRACKING: undo this assignment and try the next candidate. */ }
+ return 0;
+}
+int generate_timetable(Subject s[],int sn,Room r[],int rn,Assignment out[],int *outCount,Stats *st){ int classSub[MAX_CLASSES],total=0; *st=(Stats){0}; for(int i=0;i<sn;i++)for(int k=0;k<s[i].classesPerWeek;k++)classSub[total++]=i; if(total>MAX_ASSIGNMENTS)return 0; if(!solve(0,total,classSub,s,r,rn,out,st)){*outCount=0;return 0;} *outCount=total;return 1; }
+
+#ifndef TIMETABLE_H
+#define TIMETABLE_H
+#define MAX_CLASSES 64
+#define MAX_ASSIGNMENTS 64
+#define DAYS 5
+#define SLOTS 6
+typedef struct { char code[12], teacher[40], batch[16]; int students, priority, classesPerWeek; unsigned availableMask; } Subject;
+typedef struct { char name[24]; int capacity; } Room;
+typedef struct { int subjectIndex, day, slot, roomIndex; } Assignment;
+typedef struct { long attempts, conflicts, backtracks; } Stats;
+int generate_timetable(Subject subjects[], int subjectCount, Room rooms[], int roomCount, Assignment out[], int *outCount, Stats *stats);
+int has_conflict(Assignment a[], int count, Subject subjects[], int subjectIndex, int day, int slot, int roomIndex, Room rooms[], Stats *stats);
+#endif
